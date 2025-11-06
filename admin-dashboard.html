@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #000; color: #fff;}
+    header { background: #111; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;}
+    header h1 { color: #FFD700; margin: 0;}
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold;}
+    nav a:hover { color: #FFD700;}
+    .section { padding: 40px 20px; text-align: center;}
+    .cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;}
+    .card { background: #111; padding: 20px; border-radius: 10px; width: 220px; cursor: pointer; transition: 0.2s; box-shadow: 0 0 10px rgba(255,215,0,0.3);}
+    .card:hover { transform: scale(1.05); background:#222;}
+    table { width: 90%; margin: 20px auto; border-collapse: collapse; background: #111; border-radius: 10px; overflow: hidden; box-shadow: 0 0 10px rgba(255,215,0,0.3);}
+    th, td { padding: 10px; border-bottom: 1px solid #333; text-align: center;}
+    th { background: #FFD700; color: black;}
+    tr:hover { background: #222;}
+    .btn-eye { background: #FFD700; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer;}
+    .btn-eye:hover { background: orange;}
+    form { display: flex; flex-direction: column; gap: 8px; padding: 15px; background: #111; border-radius: 10px; margin: 15px auto; width: 60%; box-shadow: 0 0 10px rgba(255,215,0,0.4);}
+    form input, form textarea, form button, form select { padding: 8px; border-radius: 6px; border: none;}
+    form input, form textarea, form select { background: #222; color: white;}
+    form textarea { resize: none; height: 60px;}
+    form button { background: #FFD700; color: black; font-weight: bold; cursor: pointer;}
+    /* Modal */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center;}
+    .modal-content { background: #111; padding: 20px; border-radius: 10px; width: 400px; text-align: left; box-shadow: 0 0 15px rgba(255,215,0,0.5);}
+    .modal h2 { color: #FFD700;}
+    .close { float: right; cursor: pointer; color: red; font-weight: bold; font-size: 18px;}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Teacher Dashboard</h1>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Overview -->
+  <section class="section">
+    <h2>Overview</h2>
+    <div class="cards">
+      <div class="card" onclick="showStudents()"><h3>Total Students</h3><p>6</p></div>
+      <div class="card" onclick="showProjects()"><h3>Active Projects</h3><p>3</p></div>
+      <div class="card" onclick="showProjects()"><h3>Completed Projects</h3><p>3</p></div>
+      <div class="card"><h3>Total Reviews</h3><p>26</p></div>
+    </div>
+  </section>
+
+  <!-- Students Table -->
+  <section class="section" id="studentsSection" style="display:none;">
+    <h2>Students List</h2>
+    <table>
+      <tr><th>Name</th><th>Email</th></tr>
+      <tr><td>Bhavana R</td><td>bhavana@student.com</td></tr>
+      <tr><td>Karthik P</td><td>karthik@student.com</td></tr>
+      <tr><td>Anusha M</td><td>anusha@student.com</td></tr>
+      <tr><td>Rahul V</td><td>rahul@student.com</td></tr>
+      <tr><td>Sravya L</td><td>sravya@student.com</td></tr>
+      <tr><td>Arjun K</td><td>arjun@student.com</td></tr>
+    </table>
+  </section>
+
+  <!-- Projects Table -->
+  <section class="section" id="projectsSection" style="display:none;">
+    <h2>Projects List</h2>
+    <table>
+      <tr><th>Project Title</th><th>Status</th><th>Action</th></tr>
+      <tr>
+        <td>AI Chatbot</td><td>Active</td>
+        <td><button class="btn-eye" onclick="openModal('AI Chatbot')">👁 View</button></td>
+      </tr>
+      <tr>
+        <td>Online Library System</td><td>Completed</td>
+        <td><button class="btn-eye" onclick="openModal('Online Library System')">👁 View</button></td>
+      </tr>
+      <tr>
+        <td>Data Mining Basics</td><td>Completed</td>
+        <td><button class="btn-eye" onclick="openModal('Data Mining Basics')">👁 View</button></td>
+      </tr>
+      <tr>
+        <td>E-Learning Platform</td><td>Active</td>
+        <td><button class="btn-eye" onclick="openModal('E-Learning Platform')">👁 View</button></td>
+      </tr>
+      <tr>
+        <td>Blockchain Voting System</td><td>Completed</td>
+        <td><button class="btn-eye" onclick="openModal('Blockchain Voting System')">👁 View</button></td>
+      </tr>
+      <tr>
+        <td>IoT Smart Farming</td><td>Active</td>
+        <td><button class="btn-eye" onclick="openModal('IoT Smart Farming')">👁 View</button></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Assign New Project -->
+  <section class="section">
+    <h2>Assign New Project</h2>
+    <form>
+      <input type="text" placeholder="Project Title" required>
+      <textarea placeholder="Short Description" required></textarea>
+      <input type="date" required>
+      <button type="submit">Assign Project</button>
+    </form>
+  </section>
+
+  <!-- Review Submitted Projects -->
+  <section class="section">
+    <h2>Review Submitted Projects</h2>
+    <table>
+      <tr><th>Project</th><th>Student</th><th>Status</th><th>Review</th></tr>
+      <tr>
+        <td>AI Chatbot</td><td>Bhavana R</td><td>Submitted</td>
+        <td>
+          <form>
+            <select><option>Excellent</option><option>Good</option><option>Average</option></select>
+            <input type="number" placeholder="Marks" min="0" max="100">
+            <button>Submit</button>
+          </form>
+        </td>
+      </tr>
+      <tr>
+        <td>Online Library System</td><td>Karthik P</td><td>Submitted</td>
+        <td>
+          <form>
+            <select><option>Excellent</option><option>Good</option><option>Average</option></select>
+            <input type="number" placeholder="Marks" min="0" max="100">
+            <button>Submit</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="section">
+    <h2>Top Reviewers</h2>
+    <table>
+      <tr><th>Rank</th><th>Student</th><th>Reviews Done</th></tr>
+      <tr><td>1</td><td>Bhavana R</td><td>6</td></tr>
+      <tr><td>2</td><td>Karthik P</td><td>5</td></tr>
+      <tr><td>3</td><td>Anusha M</td><td>4</td></tr>
+    </table>
+  </section>
+
+  <!-- Project Modal -->
+  <div class="modal" id="projectModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <p><b>Deadline:</b> <span id="modalDeadline"></span></p>
+      <p><b>Total Reviews:</b> <span id="modalReviews"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function showStudents() {
+      document.getElementById("studentsSection").style.display = "block";
+      document.getElementById("projectsSection").style.display = "none";
+    }
+    function showProjects() {
+      document.getElementById("projectsSection").style.display = "block";
+      document.getElementById("studentsSection").style.display = "none";
+    }
+
+    const projectData = {
+      "AI Chatbot": { desc: "AI-powered chatbot to answer queries.", deadline: "15 Oct 2025", reviews: "5 peer reviews, 1 teacher review" },
+      "Online Library System": { desc: "Digital platform to manage books and lending.", deadline: "Completed", reviews: "8 peer reviews, 2 teacher reviews" },
+      "Data Mining Basics": { desc: "Analyzing datasets to extract patterns.", deadline: "Completed", reviews: "6 peer reviews, 1 teacher review" },
+      "E-Learning Platform": { desc: "Web system for virtual classrooms.", deadline: "20 Nov 2025", reviews: "3 peer reviews, pending teacher review" },
+      "Blockchain Voting System": { desc: "Decentralized voting application.", deadline: "Completed", reviews: "7 peer reviews, 2 teacher reviews" },
+      "IoT Smart Farming": { desc: "Automated irrigation system using IoT sensors.", deadline: "10 Dec 2025", reviews: "4 peer reviews, pending teacher review" }
+    };
+
+    function openModal(projectName) {
+      document.getElementById("modalTitle").innerText = projectName;
+      document.getElementById("modalDesc").innerText = projectData[projectName].desc;
+      document.getElementById("modalDeadline").innerText = projectData[projectName].deadline;
+      document.getElementById("modalReviews").innerText = projectData[projectName].reviews;
+      document.getElementById("projectModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("projectModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>

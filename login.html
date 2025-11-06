@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeerCollab - Login</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #000; 
+      color: #fff; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      min-height: 100vh;
+      margin: 0;
+    }
+    header { text-align: center; margin: 40px 0 20px 0; }
+    .form-container { 
+      background: #111; 
+      padding: 30px; 
+      border-radius: 10px; 
+      box-shadow: 0 0 15px rgba(255,215,0,0.4); 
+      width: 320px; 
+    }
+    input, select, button { 
+      width: 100%; 
+      padding: 12px; 
+      margin: 10px 0; 
+      border-radius: 6px; 
+      border: none; 
+      font-size: 16px;
+    }
+    input, select { background: #222; color: #fff; }
+    button { 
+      background: #FFD700; 
+      color: black; 
+      font-weight: bold; 
+      cursor: pointer; 
+    }
+    button:hover { background: orange; }
+    a { color: #FFD700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PeerCollab</h1>
+  </header>
+
+  <div class="form-container">
+    <h2 style="text-align:center;">Login</h2>
+    <form id="loginForm">
+      <input type="email" placeholder="Enter Email" required>
+      <input type="password" placeholder="Enter Password" required>
+      <select id="role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher (Admin)</option>
+      </select>
+      <button type="submit">Login</button>
+    </form>
+    <p style="text-align:center;">Don't have an account? <a href="signup.html">Signup</a></p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent default form submission
+
+      const role = document.getElementById("role").value;
+
+      // Redirect based on role
+      if (role === "student") {
+        window.location.href = "student-dashboard.html";
+      } else if (role === "teacher") {
+        window.location.href = "admin-dashboard.html";
+      }
+    });
+  </script>
+
+</body>
+</html>
